@@ -129,7 +129,7 @@ export class ChessGame {
     const s = await this.load();
     const chess = new Chess(s.fen);
     const hist = s.history || [];
-    const W = 160, H = 360, ROWS = 15, ROW_H = 20, TOP = 42;
+    const W = 160, H = 332, ROWS = 14, ROW_H = 20, TOP = 42; // 높이 = 상태줄 28 + 칸 38×8
     const font = "-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif";
 
     // 수 번호별로 묶기 (백, 흑)
