@@ -151,10 +151,6 @@ export class ChessGame {
 
     let footer = "";
     if (chess.isGameOver()) footer = `<text x="${W / 2}" y="${H - 14}" text-anchor="middle" font-size="12" font-weight="bold" fill="#f6e27a" font-family="${font}">${esc(resultText(chess))}</text>`;
-    else if (hist.length) {
-      const last = hist[hist.length - 1];
-      footer = `<text x="${W / 2}" y="${H - 14}" text-anchor="middle" font-size="10" fill="#8a8580" font-family="${font}">마지막: ${esc(last.san)} · @${esc(last.user)}</text>`;
-    }
 
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" rx="8" fill="#262421"/><text x="36" y="20" font-size="10" fill="#8a8580" font-family="${font}">⚪ 백</text><text x="96" y="20" font-size="10" fill="#8a8580" font-family="${font}">⚫ 흑</text>${rows}${footer}</svg>`;
     return svgResponse(svg);
