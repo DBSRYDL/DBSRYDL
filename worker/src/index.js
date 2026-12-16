@@ -134,7 +134,7 @@ export class ChessGame {
   // ---------- 두기 ----------
 
   async click(request, sq) {
-    const login = await this.sessionUser(request);
+    const login = (await this.sessionUser(request)) || (await this.anonUser(request));
     if (!login) return this.startLogin(sq);
     return this.handleClick(login, sq);
   }
@@ -197,7 +197,7 @@ export class ChessGame {
     const s = await this.load();
     const chess = new Chess(s.fen);
     if (!chess.isGameOver()) return this.back();
-    const login = await this.sessionUser(request);
+    const login = (await this.sessionUser(request)) || (await this.anonUser(request));
     if (!login) return this.startLogin("new");
     this.state = { game: s.game + 1, fen: new Chess().fen(), last: null, pending: null, plies: 0 };
     await this.save();
@@ -213,6 +213,15 @@ export class ChessGame {
     const sess = await this.ctx.storage.get("sess:" + m[1]);
     if (!sess || sess.exp < Date.now()) return null;
     return sess.login;
+  }
+
+  // GitHub 로그인 설정(GH_CLIENT_ID)이 없을 때만: 접속 IP를 해시해서 "익명-xxxx"로 구분 (임시)
+  async anonUser(request) {
+    if (this.env.GH_CLIENT_ID) return null;
+    const ip = request.headers.get("CF-Connecting-IP") || "local";
+    const data = new TextEncoder().encode("dbsrydl-chess:" + ip);
+    const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
+    return "익명-" + [...hash.slice(0, 2)].map((b) => b.toString(16).padStart(2, "0")).join("");
   }
 
   async startLogin(next) {
