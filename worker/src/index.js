@@ -16,7 +16,8 @@ const NO_CACHE = "max-age=0, no-cache, no-store, must-revalidate";
 
 export default {
   async fetch(request, env) {
-    const id = env.GAME.idFromName("main");
+    // GAME_NAME을 바꾸면 새 저장소로 시작 = 초기화 (START_* 국면에서 시작)
+    const id = env.GAME.idFromName(env.GAME_NAME || "main");
     return env.GAME.get(id).fetch(request);
   },
 };
@@ -39,6 +40,9 @@ export class ChessGame {
         pending: null, // { user, sq, at } 가장 최근 선택 (모두에게 보이는 표시용)
         plies: Number(this.env.START_PLIES || 0),
       };
+      if (!this.state.history && this.env.START_HISTORY && this.state.plies === Number(this.env.START_PLIES || 0)) {
+        this.state.history = JSON.parse(this.env.START_HISTORY);
+      }
       if (!this.state.history) {
         // 기보 기능 이전에 시작된 게임: 알고 있는 수로 복원
         const h = [];

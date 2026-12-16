@@ -4,10 +4,12 @@ compatibility_date = "2026-12-01"
 
 [vars]
 PROFILE_URL = "https://github.com/DBSRYDL"
-# 이슈 방식에서 두던 게임을 이어서 시작 (1. d4, @DBSRYDL)
-START_FEN = "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1"
-START_LAST = '{"from":"d2","to":"d4","san":"d4","user":"DBSRYDL"}'
-START_PLIES = "1"
+# 초기화: GAME_NAME을 바꾸면 아래 국면에서 새로 시작 (1. d4 d5 2. c4, 흑 차례)
+GAME_NAME = "reset-2026-12-17"
+START_FEN = "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2"
+START_LAST = '{"from":"c2","to":"c4","san":"c4","user":"DBSRYDL"}'
+START_PLIES = "3"
+START_HISTORY = '[{"san":"d4","user":"DBSRYDL"},{"san":"d5","user":"DBSRYDL"},{"san":"c4","user":"DBSRYDL"}]'
 
 [[durable_objects.bindings]]
 name = "GAME"
