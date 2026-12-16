@@ -40,6 +40,8 @@ export class ChessGame {
         pending: null, // { user, sq, at } 가장 최근 선택 (모두에게 보이는 표시용)
         plies: Number(this.env.START_PLIES || 0),
       };
+      // 시작 국면도 반복 횟수에 포함
+      if (!this.state.reps) this.state.reps = { [this.posKey(this.state.fen)]: 1 };
       if (!this.state.history && this.env.START_HISTORY && this.state.plies === Number(this.env.START_PLIES || 0)) {
         this.state.history = JSON.parse(this.env.START_HISTORY);
       }
@@ -87,7 +89,7 @@ export class ChessGame {
     const size = 60;
     const fileIdx = FILES.indexOf(sq[0]);
     const rank = Number(sq[1]);
-    const light = (fileIdx + rank) % 2 === 1;
+    const light = (fileIdx + rank) % 2 === 0; // a1은 어두운 칸
     let fill = light ? "#f0d9b5" : "#b58863";
 
     if (s.last && (s.last.from === sq || s.last.to === sq)) fill = light ? "#cdd26a" : "#aaa23a";
@@ -116,7 +118,7 @@ export class ChessGame {
     const s = await this.load();
     const chess = new Chess(s.fen);
     let text;
-    if (chess.isGameOver()) text = `${resultText(chess)} · 눌러서 새 게임`;
+    if (this.isOver(s, chess)) text = `${resultText(chess, this.isRepetition(s, chess))} · 눌러서 새 게임`;
     else text = chess.turn() === "w" ? "⚪ 백 차례" : "⚫ 흑 차례";
     const w = 304, h = 28;
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" rx="6" fill="#262421"/><text x="${w / 2}" y="19" text-anchor="middle" font-size="14" font-weight="bold" font-family="-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" fill="#fff">${esc(text)}</text></svg>`;
@@ -133,27 +135,43 @@ export class ChessGame {
     // 수 번호별로 묶기 (백, 흑)
     const pairs = [];
     for (let i = 0; i < hist.length; i += 2) pairs.push([hist[i], hist[i + 1]]);
-    const shown = pairs.slice(-ROWS);
+    // 넘치면 맨 윗줄을 "… N수 생략"으로 쓰고 최근 수만 보여줌 (이미지 크기는 고정)
+    const overflow = pairs.length > ROWS;
+    const shown = overflow ? pairs.slice(-(ROWS - 1)) : pairs;
     const firstNo = pairs.length - shown.length + 1;
+    const offset = overflow ? 1 : 0;
 
     let rows = "";
     shown.forEach(([w, b], i) => {
-      const y = TOP + i * ROW_H;
+      const y = TOP + (i + offset) * ROW_H;
       const isLastRow = i === shown.length - 1;
-      if (i % 2 === 1) rows += `<rect x="8" y="${y - 14}" width="${W - 16}" height="${ROW_H}" fill="#2f2c29"/>`;
+      if ((i + offset) % 2 === 1) rows += `<rect x="8" y="${y - 14}" width="${W - 16}" height="${ROW_H}" fill="#2f2c29"/>`;
       rows += `<text x="10" y="${y}" font-size="11" fill="#8a8580" font-family="${font}">${firstNo + i}.</text>`;
       const lastW = isLastRow && !b;
       rows += `<text x="36" y="${y}" font-size="13" font-weight="${lastW ? "bold" : "normal"}" fill="${lastW ? "#f6e27a" : "#eee"}" font-family="${font}">${esc(w.san)}</text>`;
       if (b) rows += `<text x="96" y="${y}" font-size="13" font-weight="${isLastRow ? "bold" : "normal"}" fill="${isLastRow ? "#f6e27a" : "#eee"}" font-family="${font}">${esc(b.san)}</text>`;
     });
     if (!hist.length) rows = `<text x="${W / 2}" y="${TOP + 10}" text-anchor="middle" font-size="12" fill="#8a8580" font-family="${font}">아직 둔 수가 없어요</text>`;
-    if (pairs.length > ROWS) rows = `<text x="${W / 2}" y="${TOP - 18}" text-anchor="middle" font-size="10" fill="#8a8580" font-family="${font}">… 앞의 ${firstNo - 1}수 생략</text>` + rows;
+    if (overflow) rows = `<text x="${W / 2}" y="${TOP}" text-anchor="middle" font-size="11" fill="#8a8580" font-family="${font}">… 앞의 ${firstNo - 1}수 생략</text>` + rows;
 
     let footer = "";
-    if (chess.isGameOver()) footer = `<text x="${W / 2}" y="${H - 14}" text-anchor="middle" font-size="12" font-weight="bold" fill="#f6e27a" font-family="${font}">${esc(resultText(chess))}</text>`;
+    if (this.isOver(s, chess)) footer = `<text x="${W / 2}" y="${H - 14}" text-anchor="middle" font-size="12" font-weight="bold" fill="#f6e27a" font-family="${font}">${esc(resultText(chess, this.isRepetition(s, chess)))}</text>`;
 
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" rx="8" fill="#262421"/><text x="36" y="20" font-size="10" fill="#8a8580" font-family="${font}">⚪ 백</text><text x="96" y="20" font-size="10" fill="#8a8580" font-family="${font}">⚫ 흑</text>${rows}${footer}</svg>`;
     return svgResponse(svg);
+  }
+
+  // FEN만으로는 이전 국면을 모르므로 3회 반복은 직접 센다
+  posKey(fen) {
+    return fen.split(" ").slice(0, 4).join(" ");
+  }
+
+  isRepetition(s, chess) {
+    return ((s.reps || {})[this.posKey(chess.fen())] || 0) >= 3;
+  }
+
+  isOver(s, chess) {
+    return chess.isGameOver() || this.isRepetition(s, chess);
   }
 
   activePending(s) {
@@ -174,7 +192,7 @@ export class ChessGame {
     const s = await this.load();
     const chess = new Chess(s.fen);
 
-    if (chess.isGameOver()) {
+    if (this.isOver(s, chess)) {
       return this.notice("게임이 끝났어요. 체스판 위 상태줄을 누르면 새 게임이 시작돼요.");
     }
     if (s.last && s.last.user.toLowerCase() === login.toLowerCase()) {
@@ -214,6 +232,8 @@ export class ChessGame {
     s.fen = chess.fen();
     s.last = { from: move.from, to: move.to, san: move.san, user: login };
     (s.history ||= []).push({ san: move.san, user: login });
+    s.reps ||= {};
+    s.reps[this.posKey(s.fen)] = (s.reps[this.posKey(s.fen)] || 0) + 1;
     s.pending = null;
     s.plies += 1;
     await this.save();
@@ -228,10 +248,10 @@ export class ChessGame {
   async newGame(request) {
     const s = await this.load();
     const chess = new Chess(s.fen);
-    if (!chess.isGameOver()) return this.back();
+    if (!this.isOver(s, chess)) return this.back();
     const login = (await this.sessionUser(request)) || (await this.anonUser(request));
     if (!login) return this.startLogin("new");
-    this.state = { game: s.game + 1, fen: new Chess().fen(), last: null, pending: null, plies: 0, history: [] };
+    this.state = { game: s.game + 1, fen: new Chess().fen(), last: null, pending: null, plies: 0, history: [], reps: { [this.posKey(new Chess().fen())]: 1 } };
     await this.save();
     return this.back();
   }
@@ -319,8 +339,8 @@ export class ChessGame {
     let res;
     if (next === "new") {
       const s = await this.load();
-      if (new Chess(s.fen).isGameOver()) {
-        this.state = { game: s.game + 1, fen: new Chess().fen(), last: null, pending: null, plies: 0, history: [] };
+      if (this.isOver(s, new Chess(s.fen))) {
+        this.state = { game: s.game + 1, fen: new Chess().fen(), last: null, pending: null, plies: 0, history: [], reps: { [this.posKey(new Chess().fen())]: 1 } };
         await this.save();
       }
       res = this.back();
@@ -361,7 +381,8 @@ function svgResponse(svg) {
   });
 }
 
-function resultText(chess) {
+function resultText(chess, repetition = false) {
+  if (repetition && !chess.isCheckmate()) return "3회 반복, 무승부";
   if (chess.isCheckmate()) return chess.turn() === "w" ? "체크메이트, 흑 승리" : "체크메이트, 백 승리";
   if (chess.isStalemate()) return "스테일메이트, 무승부";
   if (chess.isInsufficientMaterial()) return "기물 부족, 무승부";
