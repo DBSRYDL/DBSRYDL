@@ -135,11 +135,9 @@ export class ChessGame {
     // 수 번호별로 묶기 (백, 흑)
     const pairs = [];
     for (let i = 0; i < hist.length; i += 2) pairs.push([hist[i], hist[i + 1]]);
-    // 넘치면 맨 윗줄을 "… N수 생략"으로 쓰고 최근 수만 보여줌 (이미지 크기는 고정)
-    const overflow = pairs.length > ROWS;
-    const shown = overflow ? pairs.slice(-(ROWS - 1)) : pairs;
+    const shown = pairs.slice(-ROWS); // 넘치면 최근 수만 (안내 문구 없이)
     const firstNo = pairs.length - shown.length + 1;
-    const offset = overflow ? 1 : 0;
+    const offset = 0;
 
     let rows = "";
     shown.forEach(([w, b], i) => {
@@ -151,13 +149,8 @@ export class ChessGame {
       rows += `<text x="36" y="${y}" font-size="13" font-weight="${lastW ? "bold" : "normal"}" fill="${lastW ? "#f6e27a" : "#eee"}" font-family="${font}">${esc(w.san)}</text>`;
       if (b) rows += `<text x="96" y="${y}" font-size="13" font-weight="${isLastRow ? "bold" : "normal"}" fill="${isLastRow ? "#f6e27a" : "#eee"}" font-family="${font}">${esc(b.san)}</text>`;
     });
-    if (!hist.length) rows = `<text x="${W / 2}" y="${TOP + 10}" text-anchor="middle" font-size="12" fill="#8a8580" font-family="${font}">아직 둔 수가 없어요</text>`;
-    if (overflow) rows = `<text x="${W / 2}" y="${TOP}" text-anchor="middle" font-size="11" fill="#8a8580" font-family="${font}">… 앞의 ${firstNo - 1}수 생략</text>` + rows;
 
-    let footer = "";
-    if (this.isOver(s, chess)) footer = `<text x="${W / 2}" y="${H - 14}" text-anchor="middle" font-size="12" font-weight="bold" fill="#f6e27a" font-family="${font}">${esc(resultText(chess, this.isRepetition(s, chess)))}</text>`;
-
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" rx="8" fill="#262421"/><text x="36" y="20" font-size="10" fill="#8a8580" font-family="${font}">⚪ 백</text><text x="96" y="20" font-size="10" fill="#8a8580" font-family="${font}">⚫ 흑</text>${rows}${footer}</svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" rx="8" fill="#262421"/><text x="36" y="20" font-size="10" fill="#8a8580" font-family="${font}">⚪ 백</text><text x="96" y="20" font-size="10" fill="#8a8580" font-family="${font}">⚫ 흑</text>${rows}</svg>`;
     return svgResponse(svg);
   }
 
