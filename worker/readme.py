@@ -20,7 +20,7 @@ def block(base):
     lines.append("1. 기물 클릭,")
     lines.append("2. 이동할 칸 클릭.")
     lines.append("")
-    lines.append("<table><tr><td>")
+    lines.append('<table><tr><td valign="top">')
     lines.append(f'<a href="{base}/new"><img src="{base}/status.svg" width="304" align="top" alt="상태"></a><br>')
     for rank in "87654321":
         cells = "".join(
@@ -29,7 +29,7 @@ def block(base):
         )
         lines.append(cells + "<br>")
     lines.append('</td><td valign="top">')
-    lines.append(f'<img src="{base}/moves.svg" width="160" height="360" alt="기보">')
+    lines.append(f'<img src="{base}/moves.svg" width="160" height="332" alt="기보">')
     lines.append("</td></tr></table>")
     lines.append("")
     lines.append(END)
