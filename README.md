@@ -29,39 +29,6 @@ IoT, 임베디드, 이미지 처리, 컴퓨터 비전에 관심이 있습니다.
 
 ### ♟️ 같이 두는 체스
 
-누구나 다음 수를 둘 수 있어요. 아래에서 수를 누르면 이슈 작성 화면이 열리고, 그대로 제출하면 1분 안에 체스판이 업데이트돼요. 같은 사람이 연달아 둘 수는 없어요.
-
-<img src="chess/board.svg?ply=1-1" width="400" alt="체스판">
-
-**게임 1 · 1수째 · ⚫ 흑 차례**
-
-| 기물 | 둘 수 있는 수 |
-|---|---|
-| ♟ 폰 a7 | [a5](https://github.com/DBSRYDL/DBSRYDL/issues/new?title=chess%3A%20move%20a7a5&body=%EC%A0%9C%EB%AA%A9%20%EA%B7%B8%EB%8C%80%EB%A1%9C%20%EC%A0%9C%EC%B6%9C%ED%95%98%EC%84%B8%EC%9A%94%20%E2%99%9F%EF%B8%8F) [a6](https://github.com/DBSRYDL/DBSRYDL/issues/new?title=chess%3A%20move%20a7a6&body=%EC%A0%9C%EB%AA%A9%20%EA%B7%B8%EB%8C%80%EB%A1%9C%20%EC%A0%9C%EC%B6%9C%ED%95%98%EC%84%B8%EC%9A%94%20%E2%99%9F%EF%B8%8F) |
-| ♟ 폰 b7 | [b5](https://github.com/DBSRYDL/DBSRYDL/issues/new?title=chess%3A%20move%20b7b5&body=%EC%A0%9C%EB%AA%A9%20%EA%B7%B8%EB%8C%80%EB%A1%9C%20%EC%A0%9C%EC%B6%9C%ED%95%98%EC%84%B8%EC%9A%94%20%E2%99%9F%EF%B8%8F) [b6](https://github.com/DBSRYDL/DBSRYDL/issues/new?title=chess%3A%20move%20b7b6&body=%EC%A0%9C%EB%AA%A9%20%EA%B7%B8%EB%8C%80%EB%A1%9C%20%EC%A0%9C%EC%B6%9C%ED%95%98%EC%84%B8%EC%9A%94%20%E2%99%9F%EF%B8%8F) |
-| ♟ 폰 c7 | [c5](https://github.com/DBSRYDL/DBSRYDL/issues/new?title=chess%3A%20move%20c7c5&body=%EC%A0%9C%EB%AA%A9%20%EA%B7%B8%EB%8C%80%EB%A1%9C%20%EC%A0%9C%EC%B6%9C%ED%95%98%EC%84%B8%EC%9A%94%20%E2%99%9F%EF%B8%8F) [c6](https://github.com/DBSRYDL/DBSRYDL/issues/new?title=chess%3A%20move%20c7c6&body=%EC%A0%9C%EB%AA%A9%20%EA%B7%B8%EB%8C%80%EB%A1%9C%20%EC%A0%9C%EC%B6%9C%ED%95%98%EC%84%B8%EC%9A%94%20%E2%99%9F%EF%B8%8F) |
-| ♟ 폰 d7 | [d5](https://github.com/DBSRYDL/DBSRYDL/issues/new?title=chess%3A%20move%20d7d5&body=%EC%A0%9C%EB%AA%A9%20%EA%B7%B8%EB%8C%80%EB%A1%9C%20%EC%A0%9C%EC%B6%9C%ED%95%98%EC%84%B8%EC%9A%94%20%E2%99%9F%EF%B8%8F) [d6](https://github.com/DBSRYDL/DBSRYDL/issues/new?title=chess%3A%20move%20d7d6&body=%EC%A0%9C%EB%AA%A9%20%EA%B7%B8%EB%8C%80%EB%A1%9C%20%EC%A0%9C%EC%B6%9C%ED%95%98%EC%84%B8%EC%9A%94%20%E2%99%9F%EF%B8%8F) |
-| ♟ 폰 e7 | [e5](https://github.com/DBSRYDL/DBSRYDL/issues/new?title=chess%3A%20move%20e7e5&body=%EC%A0%9C%EB%AA%A9%20%EA%B7%B8%EB%8C%80%EB%A1%9C%20%EC%A0%9C%EC%B6%9C%ED%95%98%EC%84%B8%EC%9A%94%20%E2%99%9F%EF%B8%8F) [e6](https://github.com/DBSRYDL/DBSRYDL/issues/new?title=chess%3A%20move%20e7e6&body=%EC%A0%9C%EB%AA%A9%20%EA%B7%B8%EB%8C%80%EB%A1%9C%20%EC%A0%9C%EC%B6%9C%ED%95%98%EC%84%B8%EC%9A%94%20%E2%99%9F%EF%B8%8F) |
-| ♟ 폰 f7 | [f5](https://github.com/DBSRYDL/DBSRYDL/issues/new?title=chess%3A%20move%20f7f5&body=%EC%A0%9C%EB%AA%A9%20%EA%B7%B8%EB%8C%80%EB%A1%9C%20%EC%A0%9C%EC%B6%9C%ED%95%98%EC%84%B8%EC%9A%94%20%E2%99%9F%EF%B8%8F) [f6](https://github.com/DBSRYDL/DBSRYDL/issues/new?title=chess%3A%20move%20f7f6&body=%EC%A0%9C%EB%AA%A9%20%EA%B7%B8%EB%8C%80%EB%A1%9C%20%EC%A0%9C%EC%B6%9C%ED%95%98%EC%84%B8%EC%9A%94%20%E2%99%9F%EF%B8%8F) |
-| ♟ 폰 g7 | [g5](https://github.com/DBSRYDL/DBSRYDL/issues/new?title=chess%3A%20move%20g7g5&body=%EC%A0%9C%EB%AA%A9%20%EA%B7%B8%EB%8C%80%EB%A1%9C%20%EC%A0%9C%EC%B6%9C%ED%95%98%EC%84%B8%EC%9A%94%20%E2%99%9F%EF%B8%8F) [g6](https://github.com/DBSRYDL/DBSRYDL/issues/new?title=chess%3A%20move%20g7g6&body=%EC%A0%9C%EB%AA%A9%20%EA%B7%B8%EB%8C%80%EB%A1%9C%20%EC%A0%9C%EC%B6%9C%ED%95%98%EC%84%B8%EC%9A%94%20%E2%99%9F%EF%B8%8F) |
-| ♟ 폰 h7 | [h5](https://github.com/DBSRYDL/DBSRYDL/issues/new?title=chess%3A%20move%20h7h5&body=%EC%A0%9C%EB%AA%A9%20%EA%B7%B8%EB%8C%80%EB%A1%9C%20%EC%A0%9C%EC%B6%9C%ED%95%98%EC%84%B8%EC%9A%94%20%E2%99%9F%EF%B8%8F) [h6](https://github.com/DBSRYDL/DBSRYDL/issues/new?title=chess%3A%20move%20h7h6&body=%EC%A0%9C%EB%AA%A9%20%EA%B7%B8%EB%8C%80%EB%A1%9C%20%EC%A0%9C%EC%B6%9C%ED%95%98%EC%84%B8%EC%9A%94%20%E2%99%9F%EF%B8%8F) |
-| ♞ 나이트 b8 | [a6](https://github.com/DBSRYDL/DBSRYDL/issues/new?title=chess%3A%20move%20b8a6&body=%EC%A0%9C%EB%AA%A9%20%EA%B7%B8%EB%8C%80%EB%A1%9C%20%EC%A0%9C%EC%B6%9C%ED%95%98%EC%84%B8%EC%9A%94%20%E2%99%9F%EF%B8%8F) [c6](https://github.com/DBSRYDL/DBSRYDL/issues/new?title=chess%3A%20move%20b8c6&body=%EC%A0%9C%EB%AA%A9%20%EA%B7%B8%EB%8C%80%EB%A1%9C%20%EC%A0%9C%EC%B6%9C%ED%95%98%EC%84%B8%EC%9A%94%20%E2%99%9F%EF%B8%8F) |
-| ♞ 나이트 g8 | [f6](https://github.com/DBSRYDL/DBSRYDL/issues/new?title=chess%3A%20move%20g8f6&body=%EC%A0%9C%EB%AA%A9%20%EA%B7%B8%EB%8C%80%EB%A1%9C%20%EC%A0%9C%EC%B6%9C%ED%95%98%EC%84%B8%EC%9A%94%20%E2%99%9F%EF%B8%8F) [h6](https://github.com/DBSRYDL/DBSRYDL/issues/new?title=chess%3A%20move%20g8h6&body=%EC%A0%9C%EB%AA%A9%20%EA%B7%B8%EB%8C%80%EB%A1%9C%20%EC%A0%9C%EC%B6%9C%ED%95%98%EC%84%B8%EC%9A%94%20%E2%99%9F%EF%B8%8F) |
-
-<details><summary>최근 수</summary>
-
-| 수 | 둔 사람 |
-|---|---|
-| d4 | [@DBSRYDL](https://github.com/DBSRYDL) |
-
-</details>
-
-<details><summary>많이 둔 사람</summary>
-
-| 순위 | 아이디 | 수 |
-|---|---|---|
-| 1 | [@DBSRYDL](https://github.com/DBSRYDL) | 1 |
-
-</details>
+체스판 준비 중이에요.
 
 <!-- CHESS:END -->
