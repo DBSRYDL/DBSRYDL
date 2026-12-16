@@ -1,0 +1,14 @@
+name = "dbsrydl-chess"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+PROFILE_URL = "https://github.com/DBSRYDL"
+
+[[durable_objects.bindings]]
+name = "GAME"
+class_name = "ChessGame"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChessGame"]
