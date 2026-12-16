@@ -111,25 +111,11 @@ export class ChessGame {
   async statusImage() {
     const s = await this.load();
     const chess = new Chess(s.fen);
-    let line1, line2;
-    if (chess.isGameOver()) {
-      line1 = `게임 ${s.game} 종료 · ${resultText(chess)}`;
-      line2 = "▶ 여기를 누르면 새 게임이 시작돼요";
-    } else {
-      const turn = chess.turn() === "w" ? "⚪ 백 차례" : "⚫ 흑 차례";
-      const check = chess.inCheck() ? " · 체크!" : "";
-      line1 = `게임 ${s.game} · ${Math.floor(s.plies / 2) + 1}수째 · ${turn}${check}`;
-      const pending = this.activePending(s);
-      if (pending) {
-        line2 = `@${pending.user} 님이 ${pending.sq} 선택 → 옮길 칸을 누르세요`;
-      } else if (s.last) {
-        line2 = `마지막 수: ${s.last.san} (@${s.last.user}) · 같은 사람은 연달아 못 둬요`;
-      } else {
-        line2 = "기물을 누르고, 옮길 칸을 누르면 바로 둬져요";
-      }
-    }
-    const w = 480;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="52" viewBox="0 0 ${w} 52"><rect width="${w}" height="52" rx="8" fill="#262421"/><text x="${w / 2}" y="21" text-anchor="middle" font-size="15" font-weight="bold" font-family="-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" fill="#fff">${esc(line1)}</text><text x="${w / 2}" y="41" text-anchor="middle" font-size="12" font-family="-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" fill="#bbb">${esc(line2)}</text></svg>`;
+    let text;
+    if (chess.isGameOver()) text = `${resultText(chess)} · 눌러서 새 게임`;
+    else text = chess.turn() === "w" ? "⚪ 백 차례" : "⚫ 흑 차례";
+    const w = 352, h = 30;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" rx="6" fill="#262421"/><text x="${w / 2}" y="20" text-anchor="middle" font-size="14" font-weight="bold" font-family="-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif" fill="#fff">${esc(text)}</text></svg>`;
     return svgResponse(svg);
   }
 
