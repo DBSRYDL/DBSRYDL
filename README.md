@@ -27,10 +27,10 @@ IoT, 임베디드, 이미지 처리, 컴퓨터 비전에 관심이 있습니다.
 
 <!-- CHESS:START -->
 
-### ♟️ 같이 두는 체스
+### ♟️체스 한 판 하시죠♟️
 
-누구나 둘 수 있어요. **기물을 누르고 옮길 칸을 누르면** 바로 둬져요. 같은 사람은 연달아 둘 수 없어요.
-<sub>처음 한 번만 GitHub 로그인을 거쳐요 (아이디 확인용, 다른 권한 없음).</sub>
+1. 기물 클릭,
+2. 이동할 칸 클릭.
 
 <p align="center">
 <a href="https://dbsrydl.gyo3065.workers.dev/new"><img src="https://dbsrydl.gyo3065.workers.dev/status.svg" width="352" alt="상태"></a><br>

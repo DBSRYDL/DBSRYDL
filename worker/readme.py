@@ -12,13 +12,13 @@ START, END = "<!-- CHESS:START -->", "<!-- CHESS:END -->"
 
 
 def block(base):
-    lines = [START, "", "### ♟️ 같이 두는 체스", ""]
+    lines = [START, "", "### ♟️체스 한 판 하시죠♟️", ""]
     if not base:
         lines += ["체스판 준비 중이에요.", "", END]
         return "\n".join(lines)
     base = base.rstrip("/")
-    lines.append("누구나 둘 수 있어요. **기물을 누르고 옮길 칸을 누르면** 바로 둬져요. 같은 사람은 연달아 둘 수 없어요.")
-    lines.append("<sub>처음 한 번만 GitHub 로그인을 거쳐요 (아이디 확인용, 다른 권한 없음).</sub>")
+    lines.append("1. 기물 클릭,")
+    lines.append("2. 이동할 칸 클릭.")
     lines.append("")
     lines.append('<p align="center">')
     lines.append(f'<a href="{base}/new"><img src="{base}/status.svg" width="352" alt="상태"></a><br>')
