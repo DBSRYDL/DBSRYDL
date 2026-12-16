@@ -123,7 +123,7 @@ export class ChessGame {
     const s = await this.load();
     const chess = new Chess(s.fen);
     const hist = s.history || [];
-    const W = 250, H = 400, ROWS = 16, ROW_H = 20, TOP = 46;
+    const W = 250, H = 400, ROWS = 17, ROW_H = 20, TOP = 42;
     const font = "-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif";
 
     // 수 번호별로 묶기 (백, 흑)
@@ -152,7 +152,7 @@ export class ChessGame {
       footer = `<text x="${W / 2}" y="${H - 14}" text-anchor="middle" font-size="11" fill="#8a8580" font-family="${font}">마지막: ${esc(last.san)} · @${esc(last.user)}</text>`;
     }
 
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" rx="8" fill="#262421"/><text x="${W / 2}" y="22" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff" font-family="${font}">기보 · 게임 ${s.game}</text><text x="56" y="${TOP - 26 + 6}" font-size="10" fill="#8a8580" font-family="${font}">⚪ 백</text><text x="150" y="${TOP - 26 + 6}" font-size="10" fill="#8a8580" font-family="${font}">⚫ 흑</text>${rows}${footer}</svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" rx="8" fill="#262421"/><text x="56" y="20" font-size="10" fill="#8a8580" font-family="${font}">⚪ 백</text><text x="150" y="20" font-size="10" fill="#8a8580" font-family="${font}">⚫ 흑</text>${rows}${footer}</svg>`;
     return svgResponse(svg);
   }
 
