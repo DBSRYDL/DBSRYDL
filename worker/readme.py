@@ -21,7 +21,7 @@ def block(base):
     lines.append("2. 이동할 칸 클릭.")
     lines.append("")
     lines.append("<p>")
-    lines.append(f'<img align="right" src="{base}/moves.svg" width="250" height="400" alt="기보">')
+    lines.append(f'<img align="right" src="{base}/moves.svg" width="196" height="414" alt="기보">')
     lines.append(f'<a href="{base}/new"><img src="{base}/status.svg" width="352" alt="상태"></a><br>')
     for rank in "87654321":
         cells = "".join(
