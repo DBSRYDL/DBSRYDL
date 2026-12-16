@@ -1,0 +1,63 @@
+name: Chess
+
+on:
+  issues:
+    types: [opened]
+
+# 수가 동시에 들어와도 한 번에 하나씩 처리
+concurrency:
+  group: chess
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  move:
+    if: startsWith(github.event.issue.title, 'chess:')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install python-chess
+        run: pip install chess
+
+      - name: Play move
+        env:
+          # 이슈 제목은 외부 입력이라 셸에 직접 넣지 않고 환경 변수로만 넘김
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+          REPO: ${{ github.repository }}
+          RESULT_FILE: ${{ runner.temp }}/result.md
+        run: python chess/play.py
+
+      - name: Commit board
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md chess/
+            git commit -m "chess: move by @${ISSUE_USER}"
+            git pull --rebase
+            git push
+          fi
+        env:
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+
+      - name: Reply and close issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          RESULT_FILE: ${{ runner.temp }}/result.md
+        run: |
+          if [ ! -s "$RESULT_FILE" ]; then
+            echo "처리 중 오류가 났어요. 잠시 뒤 다시 시도해주세요." > "$RESULT_FILE"
+          fi
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RESULT_FILE"
+          gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY"
