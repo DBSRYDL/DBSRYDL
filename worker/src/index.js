@@ -30,12 +30,14 @@ export class ChessGame {
 
   async load() {
     if (!this.state) {
+      // 처음 켤 때 START_* 값이 있으면 그 국면에서 이어서 시작 (이슈 방식에서 넘어온 게임)
+      const last = this.env.START_LAST ? JSON.parse(this.env.START_LAST) : null;
       this.state = (await this.ctx.storage.get("state")) || {
         game: 1,
-        fen: new Chess().fen(),
-        last: null, // { from, to, san, user }
+        fen: this.env.START_FEN || new Chess().fen(),
+        last, // { from, to, san, user }
         pending: null, // { user, sq, at } 가장 최근 선택 (모두에게 보이는 표시용)
-        plies: 0,
+        plies: Number(this.env.START_PLIES || 0),
       };
     }
     return this.state;
