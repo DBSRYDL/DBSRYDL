@@ -21,10 +21,10 @@ def block(base):
     lines.append("2. 이동할 칸 클릭.")
     lines.append("")
     lines.append("<table><tr><td>")
-    lines.append(f'<a href="{base}/new"><img src="{base}/status.svg" width="304" alt="상태"></a><br>')
+    lines.append(f'<a href="{base}/new"><img src="{base}/status.svg" width="304" align="top" alt="상태"></a><br>')
     for rank in "87654321":
         cells = "".join(
-            f'<a href="{base}/click/{f}{rank}"><img src="{base}/sq/{f}{rank}.svg" width="38" height="38" alt="{f}{rank}"></a>'
+            f'<a href="{base}/click/{f}{rank}"><img src="{base}/sq/{f}{rank}.svg" width="38" height="38" align="top" alt="{f}{rank}"></a>'
             for f in "abcdefgh"
         )
         lines.append(cells + "<br>")
