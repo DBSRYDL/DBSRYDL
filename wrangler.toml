@@ -1,5 +1,5 @@
-name = "dbsrydl-chess"
-main = "src/index.js"
+name = "dbsrydl"
+main = "worker/src/index.js"
 compatibility_date = "2026-12-01"
 
 [vars]
