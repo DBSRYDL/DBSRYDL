@@ -123,7 +123,7 @@ export class ChessGame {
     const s = await this.load();
     const chess = new Chess(s.fen);
     const hist = s.history || [];
-    const W = 250, H = 400, ROWS = 17, ROW_H = 20, TOP = 42;
+    const W = 196, H = 414, ROWS = 18, ROW_H = 20, TOP = 42;
     const font = "-apple-system,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif";
 
     // 수 번호별로 묶기 (백, 흑)
@@ -137,10 +137,10 @@ export class ChessGame {
       const y = TOP + i * ROW_H;
       const isLastRow = i === shown.length - 1;
       if (i % 2 === 1) rows += `<rect x="8" y="${y - 14}" width="${W - 16}" height="${ROW_H}" fill="#2f2c29"/>`;
-      rows += `<text x="20" y="${y}" font-size="12" fill="#8a8580" font-family="${font}">${firstNo + i}.</text>`;
+      rows += `<text x="12" y="${y}" font-size="12" fill="#8a8580" font-family="${font}">${firstNo + i}.</text>`;
       const lastW = isLastRow && !b;
-      rows += `<text x="56" y="${y}" font-size="13" font-weight="${lastW ? "bold" : "normal"}" fill="${lastW ? "#f6e27a" : "#eee"}" font-family="${font}">${esc(w.san)}</text>`;
-      if (b) rows += `<text x="150" y="${y}" font-size="13" font-weight="${isLastRow ? "bold" : "normal"}" fill="${isLastRow ? "#f6e27a" : "#eee"}" font-family="${font}">${esc(b.san)}</text>`;
+      rows += `<text x="44" y="${y}" font-size="13" font-weight="${lastW ? "bold" : "normal"}" fill="${lastW ? "#f6e27a" : "#eee"}" font-family="${font}">${esc(w.san)}</text>`;
+      if (b) rows += `<text x="118" y="${y}" font-size="13" font-weight="${isLastRow ? "bold" : "normal"}" fill="${isLastRow ? "#f6e27a" : "#eee"}" font-family="${font}">${esc(b.san)}</text>`;
     });
     if (!hist.length) rows = `<text x="${W / 2}" y="${TOP + 10}" text-anchor="middle" font-size="12" fill="#8a8580" font-family="${font}">아직 둔 수가 없어요</text>`;
     if (pairs.length > ROWS) rows = `<text x="${W / 2}" y="${TOP - 18}" text-anchor="middle" font-size="10" fill="#8a8580" font-family="${font}">… 앞의 ${firstNo - 1}수 생략</text>` + rows;
@@ -152,7 +152,7 @@ export class ChessGame {
       footer = `<text x="${W / 2}" y="${H - 14}" text-anchor="middle" font-size="11" fill="#8a8580" font-family="${font}">마지막: ${esc(last.san)} · @${esc(last.user)}</text>`;
     }
 
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" rx="8" fill="#262421"/><text x="56" y="20" font-size="10" fill="#8a8580" font-family="${font}">⚪ 백</text><text x="150" y="20" font-size="10" fill="#8a8580" font-family="${font}">⚫ 흑</text>${rows}${footer}</svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" rx="8" fill="#262421"/><text x="44" y="20" font-size="10" fill="#8a8580" font-family="${font}">⚪ 백</text><text x="118" y="20" font-size="10" fill="#8a8580" font-family="${font}">⚫ 흑</text>${rows}${footer}</svg>`;
     return svgResponse(svg);
   }
 
